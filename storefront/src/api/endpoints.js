@@ -16,7 +16,7 @@
  * `Authorization: Bearer <token>` on those calls, not a userId param.
  */
 
-export const BASE_URL = "https://urban-waffle-jj9qx5qj69gpc5v65-8080.app.github.dev";
+export const BASE_URL = "https://stunning-barnacle-x5xvjwv56qvg266g9-8080.app.github.dev";
 
 export const ENDPOINTS = {
   // ---- UserService ----

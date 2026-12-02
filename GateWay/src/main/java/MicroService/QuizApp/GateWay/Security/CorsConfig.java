@@ -20,7 +20,8 @@ public class CorsConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of(
-                "https://urban-waffle-jj9qx5qj69gpc5v65-5173.app.github.dev"
+                "https://stunning-barnacle-x5xvjwv56qvg266g9-5173.app.github.dev",
+                
         ));
 
         config.setAllowedMethods(List.of(
