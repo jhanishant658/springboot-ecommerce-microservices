@@ -1,5 +1,11 @@
-
+import os
+import requests
 from langchain.tools import tool
+from context import token_storage
+from dotenv import load_dotenv
+
+load_dotenv()
+BACKEND_URL = os.getenv("Backend_Host_url")
 
 @tool
 def find_product_by_id(product_id: int):
@@ -13,7 +19,12 @@ def find_product_by_id(product_id: int):
     Returns product information if found.
     Returns an appropriate not-found response otherwise.
     """
-    pass
+    saved_token = token_storage.get()
+    res = requests.get(
+        f"{BACKEND_URL}/api/v1/products/{product_id}",
+        headers={"Authorization": saved_token},
+    )
+    return res.json()
 
 
 @tool
@@ -35,7 +46,12 @@ def find_products_by_category(
 
     Returns matching products with pagination details.
     """
-    pass
+    saved_token = token_storage.get()
+    res = requests.get(
+            f"{BACKEND_URL}/api/v1/products/category/{category}/{page}",
+            headers={"Authorization": saved_token},
+        )
+    return res.json()
 
 
 @tool
@@ -57,7 +73,12 @@ def find_products_by_name(
 
     Returns matching products with pagination details.
     """
-    pass
+    saved_token = token_storage.get()
+    res = requests.get(
+                f"{BACKEND_URL}/api/v1/products/search?keyword={name}&page={page}",
+                headers={"Authorization": saved_token},
+            )
+    return res.json()
 
 
 @tool
@@ -66,7 +87,8 @@ def find_products_by_price_range(
     min_price: float,
     max_price: float,
     page: int = 0,
-    size: int = 10
+    size: int = 10,
+    lowtohigh: bool = True
 ):
     """
     Find products within a specified price range
@@ -86,5 +108,9 @@ def find_products_by_price_range(
     """
     if min_price < 0 or max_price < min_price:
         return "Invalid price range."
-
-    pass
+    saved_token = token_storage.get()
+    res = requests.get(
+                   f"{BACKEND_URL}/api/v1/products/filter?keyword={category}&min={min}&max={max}&lowtohigh={lowtohigh}&page={page}",
+                   headers={"Authorization": saved_token},
+               )
+    return res.json()
