@@ -30,8 +30,7 @@ def find_product_by_id(product_id: int):
 @tool
 def find_products_by_category(
     category: str,
-    page: int = 0,
-    size: int = 10
+    page: int = 0
 ):
     """
     Search products belonging to a specific category.
@@ -75,7 +74,11 @@ def find_products_by_name(
     """
     saved_token = token_storage.get()
     res = requests.get(
-                f"{BACKEND_URL}/api/v1/products/search?keyword={name}&page={page}",
+                f"{BACKEND_URL}/api/v1/products/search",
+                params={
+                    "keyword":name,
+                    "page" :page
+                },
                 headers={"Authorization": saved_token},
             )
     return res.json()
@@ -87,7 +90,7 @@ def find_products_by_price_range(
     min_price: float,
     max_price: float,
     page: int = 0,
-    size: int = 10,
+   
     lowtohigh: bool = True
 ):
     """
@@ -110,7 +113,15 @@ def find_products_by_price_range(
         return "Invalid price range."
     saved_token = token_storage.get()
     res = requests.get(
-                   f"{BACKEND_URL}/api/v1/products/filter?keyword={category}&min={min}&max={max}&lowtohigh={lowtohigh}&page={page}",
+                   f"{BACKEND_URL}/api/v1/products/filter",
+                   params={
+                       "keyword":category,
+                       "min":min,
+                       "max":max,
+                       "lowtohigh":lowtohigh,
+                       "page":page
+                       
+                   },
                    headers={"Authorization": saved_token},
                )
     return res.json()
