@@ -1,0 +1,23 @@
+# LangChain Core
+langchain
+langchain-core
+
+
+# Hugging Face Integration
+langchain-huggingface
+
+# Environment Variable Management
+python-dotenv
+
+# Groq
+langchain_groq
+
+# chroma db
+chromaDB
+langchain-chroma
+
+# langchain community
+langchain_community
+
+#langgraph 
+langgraph
