@@ -2,6 +2,7 @@ package MicroService.ECommerce.UserService.Service;
 
 
 import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.security.SecureRandom;
@@ -65,9 +66,9 @@ public class UserService {
 
     public UserDto.AuthResponse login(UserDto.LoginRequest request) {
         User user = userRepository.findByEmail(request.email())
-                .orElseThrow(() -> new IllegalArgumentException("Invalid email or password"));
+                .orElseThrow(() -> new BadCredentialsException("Invalid email or password"));
         if (!passwordEncoder.matches(request.password(), user.getPassword())) {
-            throw new IllegalArgumentException("Invalid email or password");
+            throw new BadCredentialsException("Invalid email or password");
         }
         return new UserDto.AuthResponse(jwtTokenProvider.createToken(user));
     }

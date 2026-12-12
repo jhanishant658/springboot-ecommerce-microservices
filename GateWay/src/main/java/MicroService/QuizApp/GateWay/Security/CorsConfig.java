@@ -20,7 +20,7 @@ public class CorsConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         config.setAllowedOrigins(List.of(
-                "https://stunning-barnacle-x5xvjwv56qvg266g9-5173.app.github.dev",
+                "https://stunning-barnacle-x5xvjwv56qvg266g9-5173.app.github.dev"
                 
         ));
 
