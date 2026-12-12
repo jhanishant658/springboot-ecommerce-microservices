@@ -26,7 +26,7 @@ def addToCart(product_id : int , quantity:int , price:int):
 def getCart():
     """This function helps you to get the cart of user"""
     saved_token = token_storage.get()
-    res = requests.get(
+    res = requests.post(
             f"{BACKEND_URL}/api/v1/cart/getCart",
             headers={"Authorization": saved_token},
         )

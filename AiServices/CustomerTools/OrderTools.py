@@ -15,7 +15,7 @@ def place_order():
             f"{BACKEND_URL}/api/v1/order/placeOrder",
             headers={"Authorization": saved_token},
         )
-    return res.json()
+    return res 
 
 
 @tool

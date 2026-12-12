@@ -2,5 +2,5 @@
 from contextvars import ContextVar
 
 # Shared temporary storage for each request
-token_storage: ContextVar[str] = ContextVar("token_storage", default="")
+token_storage: ContextVar[str] = ContextVar("token_storage", default="Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJqaGFuaXNoYW50NjU4QGdtYWlsLmNvbSIsInVzZXJJZCI6MSwiZW1haWwiOiJqaGFuaXNoYW50NjU4QGdtYWlsLmNvbSIsInVzZXJOYW1lIjoiamhhbmlzaGFudCIsImV4cCI6MTc5NzE3NDYxOH0.WSt_hXg23UBQQtek4WG_Oz8OfJ5CI968iDs0LLCCwByaBXqpuzQPnvaSVjJ0KY38Jmpn2K9t2aadXBapJGCtWA")
 

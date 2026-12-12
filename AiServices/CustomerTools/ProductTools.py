@@ -22,7 +22,7 @@ def find_product_by_id(product_id: int):
     saved_token = token_storage.get()
     res = requests.get(
         f"{BACKEND_URL}/api/v1/products/{product_id}",
-        headers={"Authorization": saved_token},
+        
     )
     return res.json()
 
@@ -48,7 +48,7 @@ def find_products_by_category(
     saved_token = token_storage.get()
     res = requests.get(
             f"{BACKEND_URL}/api/v1/products/category/{category}/{page}",
-            headers={"Authorization": saved_token},
+            
         )
     return res.json()
 
@@ -79,7 +79,7 @@ def find_products_by_name(
                     "keyword":name,
                     "page" :page
                 },
-                headers={"Authorization": saved_token},
+                
             )
     return res.json()
 
@@ -122,6 +122,6 @@ def find_products_by_price_range(
                        "page":page
                        
                    },
-                   headers={"Authorization": saved_token},
+                   
                )
     return res.json()
