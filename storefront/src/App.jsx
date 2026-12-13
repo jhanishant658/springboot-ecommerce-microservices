@@ -3,6 +3,7 @@ import { Routes, Route, useNavigate, useParams, useLocation, Navigate } from "re
 import { ThemeProvider, useTheme } from "./theme/ThemeContext";
 import { ToastProvider, useToast } from "./theme/ToastContext";
 import TopNav from "./components/layout/TopNav";
+import AgentWidget from "./components/agent/AgentWidget";
 
 import SignupForm from "./components/auth/SignupForm";
 import OtpForm from "./components/auth/OtpForm";
@@ -83,14 +84,20 @@ function AppInner() {
     cartApi.getCart().then(setCartProducts).catch(() => setCartProducts([]));
   }, []);
 
-  useEffect(() => {
-    if (!user) return;
+  // Re-fetches everything tied to the signed-in user. Also called by the AI
+  // assistant after it adds to the cart, places an order, tops up the wallet, etc.
+  const refreshUserData = useCallback(() => {
     loadCart();
     ordersApi.getOrderHistory().then(setOrders).catch(() => {});
     walletApi.getWallet().then(setWallet).catch(() => {});
     walletApi.getPaymentHistory().then(setPayments).catch(() => {});
     notificationsApi.getMyNotifications().then(setNotifications).catch(() => {});
-  }, [user, loadCart]);
+  }, [loadCart]);
+
+  useEffect(() => {
+    if (!user) return;
+    refreshUserData();
+  }, [user, refreshUserData]);
 
   // ---------- auth handlers ----------
   const handleSignup = (form) => {
@@ -233,7 +240,7 @@ function AppInner() {
       .then((cart) => {
         setCartQuantities(Object.fromEntries((cart.products ?? []).map((p) => [p.id, p.quantity])));
         loadCart();
-        toast.success(`Added "${product.name ?? "item"}" to cart.`);
+        toast.success(`Added "${product.title ?? product.name ?? "item"}" to cart.`);
       })
       .catch(() => toast.error("Couldn't add that to your cart."));
   };
@@ -241,7 +248,7 @@ function AppInner() {
      if (!user) return navigate("/login");
      
      ordersApi.directOrder(0 , product.id , qty , product.discountPrice).then((order)=>{
-      toast.success(`Order Placed "${product.name ?? "item"}"`);
+      toast.success(`Order Placed "${product.title ?? product.name ?? "item"}"`);
      })
   }
 
@@ -441,6 +448,8 @@ function AppInner() {
           element={<NotificationList notifications={notifications} onClearAll={handleClearNotifications} />}
         />
       </Routes>
+
+      <ConditionalAgent user={user} onAddToCart={addToCart} onStateChange={refreshUserData} />
     </div>
   );
 }
@@ -449,6 +458,13 @@ function ConditionalNav(props) {
   const location = useLocation();
   if (AUTH_PATHS.includes(location.pathname)) return null;
   return <TopNav {...props} />;
+}
+
+// The assistant icon is on every page except the login / signup / OTP screens.
+function ConditionalAgent(props) {
+  const location = useLocation();
+  if (AUTH_PATHS.includes(location.pathname)) return null;
+  return <AgentWidget {...props} />;
 }
 
 function ProductDetailRoute({ onAddToCart,onDirectOrder}) {
