@@ -59,6 +59,12 @@ public class ProductController {
         Page<Product> products = productService.getAllProducts(page, size);
         return ResponseEntity.ok(products);
     }
+    @GetMapping("/getAllForLLM")
+    ResponseEntity<Page<Product>> getAllProducts() {
+        List<Product> products = productService.getAllProductForLLM()
+        return ResponseEntity.ok(products);
+    }
+     
     @PutMapping("/{id}")
     ResponseEntity<Product> updateProduct(@PathVariable Long id, @RequestBody Product product) {
         Product updated = productService.updateProduct(id, product);

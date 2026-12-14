@@ -125,5 +125,7 @@ public class ProductService {
             Pageable pageable = PageRequest.of(page,5);
             return productRepo.findDistinctCategories(pageable);
         }
-
+        public List<Product> getAllProductForLLM(){
+            return productRepo.findAll();
+        }
 }

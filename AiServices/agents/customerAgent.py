@@ -3,7 +3,7 @@ from langchain_groq import ChatGroq
 from dotenv import load_dotenv
 from langgraph.checkpoint.memory import InMemorySaver
 from CustomerTools.CartTools import getCart , addToCart
-from CustomerTools.ProductTools import find_product_by_id , find_products_by_category , find_products_by_name,find_products_by_price_range 
+from CustomerTools.ProductTools import find_product_by_id , find_products_by_category , find_products_by_name,find_products_by_price_range,intent_based_searching
 from CustomerTools.OrderTools import order_history , place_direct_order , place_order ,get_order_detail
 from CustomerTools.PaymentTools import topUp , getBalance , getTransactionHistory
 from CustomerTools.Notification import get_notification , delete_notification
@@ -57,7 +57,7 @@ Your primary goal is to help customers with product discovery, product informati
 - Focus on solving the customer's actual problem.
 
 Your priority is accurate, secure, and helpful customer support.""" ,
-tools=[getCart , addToCart ,find_product_by_id , find_products_by_category , find_products_by_name,find_products_by_price_range ,
+tools=[getCart , addToCart ,find_product_by_id , find_products_by_category ,intent_based_searching, find_products_by_name,find_products_by_price_range ,
        order_history , place_direct_order , place_order ,get_order_detail , 
        topUp , getBalance , getTransactionHistory , get_notification , delete_notification],
 middleware=[
@@ -68,14 +68,14 @@ middleware=[
     )
 ]
 )
-while 1 :
-    user_ip  = input("Enter Your Query")
-    if(user_ip=="exit"):
-        break
-    response = agent.invoke(
-    {"messages": [{"role": "user", "content": user_ip}]},
-    config={"configurable": {"thread_id": "customer-1"}}
-   )
-
-    print(response["messages"][-1].content)
+if __name__ == "__main__":
     
+ while True:
+        user_ip = input("User : ")
+        if user_ip == "exit":
+            break
+        response = agent.invoke(
+            {"messages": [{"role": "user", "content": user_ip}]},
+            config={"configurable": {"thread_id": "customer-1"}},
+        )
+        print(response["messages"][-1].content)

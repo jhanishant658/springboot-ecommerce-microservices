@@ -63,3 +63,7 @@ bin/
 storefront/node_modules/
 storefront/dist/
 storefront/data/
+
+# Python cache
+__pycache__/
+*.py[cod]
