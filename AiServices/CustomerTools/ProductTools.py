@@ -135,22 +135,30 @@ def find_products_by_price_range(
                )
     return res.json()
 
-@tool
+@tool()
 def intent_based_searching(user_query: str):
     """
     Search products based on user's intent, mood, use-case, or vague description
     (e.g., 'gift for mom', 'something for summer running', 'office setup').
     """
-    retriever = vector_store.as_retriever(search_kwargs={"k": 10},
+    retriever = vector_store.as_retriever(search_kwargs={"k": 5},
                                           search_type="mmr")
     docs = retriever.invoke(user_query)
     results = []
     for doc in docs:
-        
-            product = doc.metadata.get("full_product")
-            results.append({
-                        "product ": json.load(product)
-                    })
+      raw = doc.metadata.get("full_product")
+      if raw:
+        p = json.loads(raw) if isinstance(raw, str) else raw
+            
+        results.append({
+          "id": p.get("id"),
+          "name": p.get("title"),
+          "price": p.get("price"),
+          "category": p.get("category"),
+          "description": str(p.get("description", ""))[
+              :100
+          ],  # Short description
+      })
         
     return results
    

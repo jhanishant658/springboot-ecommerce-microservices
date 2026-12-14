@@ -60,8 +60,8 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
     @GetMapping("/getAllForLLM")
-    ResponseEntity<Page<Product>> getAllProducts() {
-        List<Product> products = productService.getAllProductForLLM()
+    ResponseEntity<List<Product>> getAllProductsForLLM() {
+        List<Product> products = productService.getAllProductForLLM();
         return ResponseEntity.ok(products);
     }
      
